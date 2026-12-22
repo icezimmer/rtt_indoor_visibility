@@ -17,8 +17,14 @@ by hand: re-running the script overwrites them.
 | `rq3_feng_estimated_visibility_results.tex` | RQ3, Feng: 2D positioning error with oracle and estimated visibility | `run_experiments_rq3.py` |
 | `rq3_uvindoorloc_estimated_visibility_results.tex` | RQ3, UVIndoorLoc: 3D positioning error with oracle and estimated visibility | `run_experiments_rq3.py` |
 
-Regenerate them from the repository root, in this order (RQ3 needs the outputs
-of the first three steps, `plot_seed_cdfs.py` those of RQ1 and RQ3):
+Regenerate all of them from the repository root with:
+
+```bash
+python3 run_experiments.py
+```
+
+which runs, in this order (RQ3 needs the outputs of the first three steps,
+`plot_seed_cdfs.py` those of RQ1 and RQ3):
 
 ```bash
 python3 run_experiments_rq2.py

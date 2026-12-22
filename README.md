@@ -239,6 +239,7 @@ rtt_indoor_visibility/
 ├── run_experiments_rq2.py       ← RQ2 multi-seed orchestration, tables, figures
 ├── run_experiments_estimate_training.py ← RQ3 positioning models trained on out-of-fold estimates
 ├── run_experiments_rq3.py       ← RQ3 estimated-visibility positioning, stats, tables, figures
+├── run_experiments.py           ← runs the whole pipeline below in order (one command)
 ├── plot_seed_cdfs.py            ← RQ1/RQ3 error CDFs aggregated over the seeds (mean + min–max band)
 ├── data/
 │   ├── raw/                     ← original datasets, never modified
@@ -314,8 +315,29 @@ cache does not need a writable home directory.
 
 ## Quick start: reproduce everything
 
-The processed CSVs are already committed, so step 1 is only needed if you change
-the generator or the raw data.
+One command runs every experiment of the paper, in the right order, over the 10
+seeds of [seeds.csv](seeds.csv), and rewrites the tables in [tex/](tex/) and
+the figures in `figures/`:
+
+```bash
+python3 run_experiments.py
+```
+
+[run_experiments.py](run_experiments.py) only calls the scripts listed below,
+one after the other, and stops at the first failing step. Useful options:
+
+| Option | Effect |
+|---|---|
+| `--dry-run` | Print the commands of every step without training or writing anything. |
+| `--from STEP`, `--to STEP` | Run only part of the pipeline, e.g. `--from rq3` to resume after a failure. Steps: `data`, `rq2`, `rq1`, `estimate-training`, `rq3`, `cdfs`. |
+| `--regenerate-data` | Also regenerate `data/processed` from `data/raw` first (not needed: the processed CSVs are committed). |
+| `--skip-figures` | Skip the per-seed RQ1/RQ3 figures; tables, summaries and the aggregated CDFs are still produced. |
+| `--epochs N`, `--tex-dir DIR` | Quick smoke test with at most `N` epochs per model. Its results differ from the paper, so `--tex-dir` is required, to keep the tables in `tex/` intact. |
+
+The full run trains thousands of small models, so it takes a long time. The
+equivalent step-by-step commands are below. The processed CSVs are already
+committed, so step 1 is only needed if you change the generator or the raw
+data.
 
 ```bash
 # 1. (optional) regenerate data/processed from data/raw
