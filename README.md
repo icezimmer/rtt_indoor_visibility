@@ -30,19 +30,32 @@ Starting from three public datasets (UVIndoorLoc, Feng1, Feng2), the code:
 
 ## Reproduce the paper
 
-From the repository root:
+Requires Python 3.12. From a terminal:
 
 ```bash
+git clone https://github.com/icezimmer/rtt_indoor_visibility.git
+cd rtt_indoor_visibility
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python3 run_experiments.py
 ```
 
-[run_experiments.py](run_experiments.py) runs every experiment over the 10
-seeds of [seeds.csv](seeds.csv) and regenerates all the tables in [tex/](tex/)
-and the figures. See [Quick start](#quick-start-reproduce-everything) for its
-options and the step-by-step commands, and
-[Requirements and installation](#requirements-and-installation) for the
-environment.
+`run_experiments.py` trains and evaluates every model of the paper over the
+10 seeds of [seeds.csv](seeds.csv) and rewrites the tables in [tex/](tex/)
+(Tables V–XI of the paper) and the figures in `figures/`. The full run trains
+thousands of small models on the CPU and takes a long time.
+
+Before the full run, you can check the setup:
+
+```bash
+python3 run_experiments.py --dry-run                              # print every command, run nothing
+python3 run_experiments.py --epochs 1 --tex-dir out/tex_smoke     # quick run, keeps tex/ intact
+```
+
+Options, step-by-step commands and a lighter CPU-only install are described in
+[Quick start](#quick-start-reproduce-everything) and
+[Requirements and installation](#requirements-and-installation).
 
 ---
 
