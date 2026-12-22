@@ -28,8 +28,27 @@ Starting from three public datasets (UVIndoorLoc, Feng1, Feng2), the code:
 
 ---
 
+## Reproduce the paper
+
+From the repository root:
+
+```bash
+pip install -r requirements.txt
+python3 run_experiments.py
+```
+
+[run_experiments.py](run_experiments.py) runs every experiment over the 10
+seeds of [seeds.csv](seeds.csv) and regenerates all the tables in [tex/](tex/)
+and the figures. See [Quick start](#quick-start-reproduce-everything) for its
+options and the step-by-step commands, and
+[Requirements and installation](#requirements-and-installation) for the
+environment.
+
+---
+
 ## Table of contents
 
+- [Reproduce the paper](#reproduce-the-paper)
 - [Research questions](#research-questions)
 - [Headline results](#headline-results)
 - [Repository layout](#repository-layout)
