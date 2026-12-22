@@ -1,0 +1,19 @@
+\begin{table*}[htbp]
+    \centering
+    \caption{Mean $\pm$ standard deviation of the 3D positioning error over 10 fixed seeds for the combined-device UVIndoorLoc XYZ models. Visibility-aware models are either trained with ground-truth visibility and evaluated with ground-truth (oracle) or estimated visibility, or trained and evaluated with estimated visibility (continuous regressor output or classifier probabilities; out-of-fold estimates on the training set). The classifier expected value is the expected visibility under the classifier class probabilities. Visibility cells also report $(\Delta e;I_{\mathrm{rel}})$ with respect to the model without visibility. A check mark denotes a significant two-sided paired Wilcoxon test across seeds against the model without visibility ($p<0.05$). The lowest mean error among the configurations that do not use oracle information is shown in bold.}
+    \label{tab:rq3_uvindoorloc_estimated_visibility_results}
+    \small
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lcccccccc}
+        \toprule
+        & & \multicolumn{5}{c}{Trained with ground-truth visibility} & \multicolumn{2}{c}{Trained with estimated visibility} \\
+        \cmidrule(lr){3-7} \cmidrule(lr){8-9}
+        Dataset/scenario & Without & Oracle & Regressor & Discretized regressor & Classifier & Classifier expected value & Regressor & Classifier probabilities \\
+        \midrule
+        S01 & $1.055 \pm 0.040$ & $1.049 \pm 0.039 (-0.006; +0.54\%)$ & $1.059 \pm 0.038 (+0.004; -0.35\%)$ & $1.075 \pm 0.041 (+0.020; -1.91\%)$ & $1.084 \pm 0.045 (+0.029; -2.79\%)$ & $1.071 \pm 0.041 (+0.016; -1.56\%)$ & $\mathbf{1.048 \pm 0.052 (-0.007; +0.66\%)}$ & $1.080 \pm 0.057 (+0.025; -2.35\%)$ \\
+        S02 & $0.873 \pm 0.024$ & $0.793 \pm 0.031 (-0.080; +9.21\%)^{\checkmark}$ & $0.855 \pm 0.039 (-0.018; +2.05\%)$ & $0.869 \pm 0.045 (-0.004; +0.51\%)$ & $0.861 \pm 0.036 (-0.012; +1.39\%)$ & $\mathbf{0.851 \pm 0.035 (-0.022; +2.47\%)}$ & $0.869 \pm 0.022 (-0.004; +0.44\%)$ & $0.909 \pm 0.050 (+0.036; -4.16\%)$ \\
+        S03 & $\mathbf{1.312 \pm 0.053}$ & $1.203 \pm 0.044 (-0.109; +8.30\%)^{\checkmark}$ & $1.326 \pm 0.021 (+0.014; -1.06\%)$ & $1.361 \pm 0.025 (+0.049; -3.70\%)^{\checkmark}$ & $1.337 \pm 0.022 (+0.025; -1.91\%)$ & $1.320 \pm 0.021 (+0.008; -0.62\%)$ & $1.332 \pm 0.067 (+0.020; -1.51\%)$ & $1.373 \pm 0.076 (+0.061; -4.66\%)$ \\
+        \bottomrule
+    \end{tabular}%
+    }
+\end{table*}

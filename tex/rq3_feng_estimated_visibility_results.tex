@@ -1,0 +1,20 @@
+\begin{table*}[htbp]
+    \centering
+    \caption{Mean $\pm$ standard deviation of the 2D positioning error over 10 fixed seeds for the Feng datasets. Visibility-aware models are either trained with ground-truth visibility and evaluated with ground-truth (oracle) or estimated visibility, or trained and evaluated with estimated visibility (continuous regressor output or classifier probabilities; out-of-fold estimates on the training set). The classifier expected value is the expected visibility under the classifier class probabilities. Visibility cells also report $(\Delta e;I_{\mathrm{rel}})$ with respect to the model without visibility. A check mark denotes a significant two-sided paired Wilcoxon test across seeds against the model without visibility ($p<0.05$). The lowest mean error among the configurations that do not use oracle information is shown in bold.}
+    \label{tab:rq3_feng_estimated_visibility_results}
+    \small
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lcccccccc}
+        \toprule
+        & & \multicolumn{5}{c}{Trained with ground-truth visibility} & \multicolumn{2}{c}{Trained with estimated visibility} \\
+        \cmidrule(lr){3-7} \cmidrule(lr){8-9}
+        Dataset/scenario & Without & Oracle & Regressor & Discretized regressor & Classifier & Classifier expected value & Regressor & Classifier probabilities \\
+        \midrule
+        feng1/apartment & $\mathbf{1.424 \pm 0.130}$ & $1.375 \pm 0.074 (-0.049; +3.43\%)$ & $1.496 \pm 0.099 (+0.072; -5.07\%)$ & $1.518 \pm 0.129 (+0.095; -6.64\%)$ & $1.508 \pm 0.143 (+0.084; -5.88\%)$ & $1.496 \pm 0.102 (+0.072; -5.07\%)$ & $1.443 \pm 0.097 (+0.020; -1.37\%)$ & $1.473 \pm 0.091 (+0.049; -3.43\%)$ \\
+        feng1/building\_floor & $\mathbf{2.083 \pm 0.369}$ & $2.247 \pm 0.296 (+0.164; -7.87\%)$ & $2.248 \pm 0.292 (+0.165; -7.92\%)$ & $2.250 \pm 0.289 (+0.166; -7.97\%)$ & $2.256 \pm 0.283 (+0.172; -8.26\%)$ & $2.253 \pm 0.286 (+0.170; -8.15\%)$ & $2.226 \pm 0.217 (+0.143; -6.86\%)$ & $2.261 \pm 0.159 (+0.178; -8.53\%)$ \\
+        feng1/office & $\mathbf{0.901 \pm 0.100}$ & $0.769 \pm 0.087 (-0.132; +14.60\%)^{\checkmark}$ & $0.967 \pm 0.112 (+0.066; -7.29\%)$ & $0.976 \pm 0.110 (+0.076; -8.38\%)$ & $0.980 \pm 0.120 (+0.079; -8.79\%)$ & $0.977 \pm 0.115 (+0.076; -8.49\%)$ & $0.917 \pm 0.099 (+0.017; -1.84\%)$ & $0.932 \pm 0.153 (+0.031; -3.43\%)$ \\
+        feng2/office & $\mathbf{1.449 \pm 0.074}$ & $1.424 \pm 0.129 (-0.025; +1.74\%)$ & $1.498 \pm 0.088 (+0.048; -3.32\%)$ & $1.538 \pm 0.074 (+0.089; -6.14\%)^{\checkmark}$ & $1.562 \pm 0.074 (+0.113; -7.77\%)^{\checkmark}$ & $1.508 \pm 0.088 (+0.058; -4.02\%)$ & $1.572 \pm 0.100 (+0.123; -8.47\%)^{\checkmark}$ & $1.499 \pm 0.110 (+0.049; -3.41\%)$ \\
+        \bottomrule
+    \end{tabular}%
+    }
+\end{table*}

@@ -1,0 +1,17 @@
+\begin{table*}[htbp]
+    \centering
+    \caption{Mean $\pm$ standard deviation of the 3D positioning error over 10 fixed seeds for the combined-device UVIndoorLoc XYZ models. Visibility cells also report $(\Delta e;I_{\mathrm{rel}})$. A check mark denotes a significant two-sided paired Wilcoxon test across seeds ($p<0.05$). Ternary results are bold when they improve over the model without visibility.}
+    \label{tab:uvindoorloc_oracle_visibility_results}
+    \small
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lcccc}
+        \toprule
+        Scenario & Without & Ternary & LoS/Partial vs Full & LoS vs Partial/Full \\
+        \midrule
+        S01 & $1.055 \pm 0.040$ & $\mathbf{1.049 \pm 0.039 (-0.006; +0.54\%)}$ & $1.067 \pm 0.059 (+0.012; -1.12\%)$ & $1.074 \pm 0.042 (+0.019; -1.85\%)$ \\
+        S02 & $0.873 \pm 0.024$ & $\mathbf{0.793 \pm 0.031 (-0.080; +9.21\%)^{\checkmark}}$ & $0.810 \pm 0.027 (-0.063; +7.27\%)^{\checkmark}$ & $0.801 \pm 0.037 (-0.072; +8.25\%)^{\checkmark}$ \\
+        S03 & $1.312 \pm 0.053$ & $\mathbf{1.203 \pm 0.044 (-0.109; +8.30\%)^{\checkmark}}$ & -- & $1.231 \pm 0.053 (-0.081; +6.21\%)^{\checkmark}$ \\
+        \bottomrule
+    \end{tabular}%
+    }
+\end{table*}

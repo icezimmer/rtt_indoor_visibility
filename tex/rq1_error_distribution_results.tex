@@ -1,0 +1,21 @@
+\begin{table*}[t]
+    \centering
+    \caption{Median, root mean squared, and 95th-percentile positioning error (m) without and with ground-truth visibility over 10 fixed seeds: 2D error for the Feng datasets (binary visibility) and 3D error of the combined-device UVIndoorLoc XYZ models (ternary visibility). Values report mean $\pm$ standard deviation across seeds, and the lower mean of each metric is shown in bold. A check mark denotes a significant two-sided paired Wilcoxon test across seeds ($p<0.05$).}
+    \label{tab:rq1_error_distribution}
+    \begin{tabular}{lcccccc}
+        \toprule
+        & \multicolumn{2}{c}{Median} & \multicolumn{2}{c}{RMSE} & \multicolumn{2}{c}{95th percentile} \\
+        \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+        Dataset/scenario & Without & With & Without & With & Without & With \\
+        \midrule
+        feng1/apartment & $\mathbf{1.177 \pm 0.112}$ & $1.230 \pm 0.138$ & $1.719 \pm 0.160$ & $\mathbf{1.630 \pm 0.078}$ & $3.284 \pm 0.519$ & $\mathbf{3.008 \pm 0.193}$ \\
+        feng1/building\_floor & $\mathbf{1.751 \pm 0.292}$ & $1.834 \pm 0.206$ & $\mathbf{2.605 \pm 0.490}$ & $2.844 \pm 0.390$ & $\mathbf{4.736 \pm 0.920}$ & $5.279 \pm 1.019$ \\
+        feng1/office & $0.847 \pm 0.138$ & $\mathbf{0.733 \pm 0.079}$ & $1.008 \pm 0.112$ & $\mathbf{0.847 \pm 0.106^{\checkmark}}$ & $1.758 \pm 0.280$ & $\mathbf{1.380 \pm 0.241^{\checkmark}}$ \\
+        feng2/office & $1.256 \pm 0.072$ & $\mathbf{1.250 \pm 0.131}$ & $1.768 \pm 0.115$ & $\mathbf{1.760 \pm 0.188}$ & $3.282 \pm 0.385$ & $\mathbf{3.065 \pm 0.320}$ \\
+        \midrule
+        S01 & $\mathbf{0.824 \pm 0.039}$ & $0.840 \pm 0.046$ & $1.875 \pm 0.184$ & $\mathbf{1.764 \pm 0.131}$ & $2.143 \pm 0.144$ & $\mathbf{2.102 \pm 0.199}$ \\
+        S02 & $0.743 \pm 0.023$ & $\mathbf{0.684 \pm 0.026^{\checkmark}}$ & $1.065 \pm 0.027$ & $\mathbf{0.960 \pm 0.042^{\checkmark}}$ & $1.931 \pm 0.060$ & $\mathbf{1.753 \pm 0.113^{\checkmark}}$ \\
+        S03 & $1.015 \pm 0.058$ & $\mathbf{0.928 \pm 0.050^{\checkmark}}$ & $1.815 \pm 0.047$ & $\mathbf{1.641 \pm 0.047^{\checkmark}}$ & $3.359 \pm 0.197$ & $\mathbf{3.000 \pm 0.451^{\checkmark}}$ \\
+        \bottomrule
+    \end{tabular}
+\end{table*}

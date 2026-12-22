@@ -1,0 +1,19 @@
+\begin{table}[t]
+    \centering
+    \caption{Propagation-visibility classification performance of the discretized regressor predictions over 10 independent seeds. Continuous estimates are mapped to visibility classes using the thresholds of Section~\ref{sec:visibility_regressor}. Values report mean $\pm$ sample standard deviation over all test sample--AP pairs. A check mark denotes a significant difference from the classifier according to a two-sided paired Wilcoxon test across seeds ($p<0.05$).}
+    \label{tab:rq2_visibility_regressor_discretized}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{llcc}
+        \toprule
+        Dataset & Scenario & Accuracy & Weighted F1 \\
+        \midrule
+        Feng1 & Apartment & $0.9557 \pm 0.0098$ & $0.9557 \pm 0.0098$ \\
+        Feng1 & Building floor & $0.9925 \pm 0.0005$ & $0.9926 \pm 0.0005$ \\
+        Feng1 & Office & $0.8796 \pm 0.0234$ & $0.8837 \pm 0.0216$ \\
+        Feng2 & Office & $0.8996 \pm 0.0081$ & $0.8996 \pm 0.0081^{\checkmark}$ \\
+        UVIndoorLoc & S01 & $0.9755 \pm 0.0032^{\checkmark}$ & $0.9755 \pm 0.0033^{\checkmark}$ \\
+        UVIndoorLoc & S02 & $0.8208 \pm 0.0333$ & $0.8243 \pm 0.0309$ \\
+        UVIndoorLoc & S03 & $0.7657 \pm 0.0136^{\checkmark}$ & $0.7811 \pm 0.0125^{\checkmark}$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}

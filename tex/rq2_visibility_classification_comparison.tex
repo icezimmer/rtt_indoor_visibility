@@ -1,0 +1,20 @@
+\begin{table*}[t]
+    \centering
+    \caption{Propagation-visibility classification performance of the visibility classifier and of the discretized visibility regressor over 10 independent seeds. Regressor estimates are mapped to visibility classes using the thresholds of Section~\ref{sec:visibility_regressor}. Values report mean $\pm$ sample standard deviation over all test sample--AP pairs. For each metric, the higher mean is shown in bold, and a check mark denotes a significant difference between the two models according to a two-sided paired Wilcoxon test across seeds ($p<0.05$).}
+    \label{tab:rq2_visibility_classification_comparison}
+    \begin{tabular}{llcccc}
+        \toprule
+        & & \multicolumn{2}{c}{Accuracy} & \multicolumn{2}{c}{Weighted $F_1$} \\
+        \cmidrule(lr){3-4} \cmidrule(lr){5-6}
+        Dataset & Scenario & Classifier & Regressor & Classifier & Regressor \\
+        \midrule
+        Feng1 & Apartment & $\mathbf{0.9563 \pm 0.0124}$ & $0.9557 \pm 0.0098$ & $\mathbf{0.9563 \pm 0.0124}$ & $0.9557 \pm 0.0098$ \\
+        Feng1 & Building floor & $0.9922 \pm 0.0011$ & $\mathbf{0.9925 \pm 0.0005}$ & $0.9923 \pm 0.0010$ & $\mathbf{0.9926 \pm 0.0005}$ \\
+        Feng1 & Office & $\mathbf{0.8796 \pm 0.0175}$ & $\mathbf{0.8796 \pm 0.0234}$ & $0.8836 \pm 0.0159$ & $\mathbf{0.8837 \pm 0.0216}$ \\
+        Feng2 & Office & $0.8895 \pm 0.0123$ & $\mathbf{0.8996 \pm 0.0081}$ & $0.8894 \pm 0.0123$ & $\mathbf{0.8996 \pm 0.0081^{\checkmark}}$ \\
+        UVIndoorLoc & S01 & $0.9677 \pm 0.0055$ & $\mathbf{0.9755 \pm 0.0032^{\checkmark}}$ & $0.9682 \pm 0.0054$ & $\mathbf{0.9755 \pm 0.0033^{\checkmark}}$ \\
+        UVIndoorLoc & S02 & $\mathbf{0.8388 \pm 0.0125}$ & $0.8208 \pm 0.0333$ & $\mathbf{0.8409 \pm 0.0117}$ & $0.8243 \pm 0.0309$ \\
+        UVIndoorLoc & S03 & $\mathbf{0.7939 \pm 0.0103^{\checkmark}}$ & $0.7657 \pm 0.0136$ & $\mathbf{0.8065 \pm 0.0094^{\checkmark}}$ & $0.7811 \pm 0.0125$ \\
+        \bottomrule
+    \end{tabular}
+\end{table*}

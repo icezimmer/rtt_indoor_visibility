@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+    \centering
+    \caption{Mean $\pm$ standard deviation of the 2D positioning error over 10 fixed seeds for the Feng datasets. The binary-visibility column also reports $(\Delta e;I_{\mathrm{rel}})$. A check mark denotes a significant two-sided paired Wilcoxon test across seeds ($p<0.05$).}
+    \label{tab:feng_oracle_visibility_results}
+    \small
+    \resizebox{\columnwidth}{!}{%
+    \begin{tabular}{lcc}
+        \toprule
+        Dataset/scenario & Without & Binary visibility \\
+        \midrule
+        feng1/apartment & $1.424 \pm 0.130$ & $\mathbf{1.375 \pm 0.074 (-0.049; +3.43\%)}$ \\
+        feng1/building\_floor & $\mathbf{2.083 \pm 0.369}$ & $2.247 \pm 0.296 (+0.164; -7.87\%)$ \\
+        feng1/office & $0.901 \pm 0.100$ & $\mathbf{0.769 \pm 0.087 (-0.132; +14.60\%)^{\checkmark}}$ \\
+        feng2/office & $1.449 \pm 0.074$ & $\mathbf{1.424 \pm 0.129 (-0.025; +1.74\%)}$ \\
+        \bottomrule
+    \end{tabular}%
+    }
+\end{table}
