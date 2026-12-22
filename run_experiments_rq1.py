@@ -741,7 +741,7 @@ def parse_args() -> argparse.Namespace:
         default=[],
         help=(
             "Extra argument passed to every positioning.py call. "
-            "Use multiple times, e.g. --extra-arg --epochs --extra-arg 100."
+            "Use multiple times, e.g. --extra-arg=--epochs --extra-arg=100."
         ),
     )
     return parser.parse_args()

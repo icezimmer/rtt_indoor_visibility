@@ -848,7 +848,7 @@ def parse_args() -> argparse.Namespace:
         default=[],
         help=(
             "Extra argument passed to every positioning.py call. "
-            "Use multiple times, e.g. --extra-arg --data-dir --extra-arg data/processed."
+            "Use multiple times, e.g. --extra-arg=--data-dir --extra-arg=data/processed."
         ),
     )
     return parser.parse_args()
