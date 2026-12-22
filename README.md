@@ -226,7 +226,7 @@ regressor) is an increase in error.
 rtt_indoor_visibility/
 ├── README.md                    ← this file
 ├── LICENSE                      ← MIT license of the code (not of the data)
-├── requirements.txt             ← pinned Python dependencies (Linux, CUDA build of torch)
+├── requirements.txt             ← pinned Python dependencies
 ├── generate_data.py             ← raw → processed dataset normalization
 ├── masked_standardization.py    ← mask-aware feature standardization (shared)
 ├── experiment_seeds.py          ← loads and validates seeds.csv (shared)
@@ -264,44 +264,38 @@ ignored and is not used by any script.
 
 ## Requirements and installation
 
-[requirements.txt](requirements.txt) is a full `pip freeze` of the environment
-used for the experiments: every package, including transitive dependencies, is
-pinned with `==`. The code itself imports only four third-party packages:
+[requirements.txt](requirements.txt) pins, with `==`, the four third-party
+packages imported by the code, at the versions used for the paper; pip installs
+their own dependencies automatically:
 
 | Package | Pinned version | Used by | Notes |
 |---|---|---|---|
 | `numpy` | 2.5.4 | all model scripts and runners | |
-| `torch` | 2.14.1 | all model scripts | CUDA build; the models are small and a CPU is enough. |
+| `torch` | 2.14.1 | all model scripts | The models are small and run on the CPU; no GPU is used. |
 | `matplotlib` | 3.11.2 | figures (confusion matrices, CDFs, boxplots) | Imported lazily; the `Agg` backend is used, no display needed. |
 | `scipy` | 1.18.1 | Wilcoxon tests (RQ1, RQ2, RQ3) | Only `scipy.stats.wilcoxon` is used. |
 
-Everything else in the file (`nvidia-*`, `cuda-*`, `triton`, `sympy`,
-`networkx`, `pillow`, `fonttools`, …) is a dependency of these four.
 [generate_data.py](generate_data.py) and [experiment_seeds.py](experiment_seeds.py)
-use only the standard library.
+use only the standard library. The experiments were run with **Python 3.12**.
+The source code needs Python ≥ 3.9, but recent pinned releases (e.g. NumPy 2.5)
+may not publish wheels for older Python versions.
 
-The pins were frozen on **Linux x86-64 with Python 3.12**. The source code needs
-Python ≥ 3.9, but recent pinned releases (e.g. NumPy 2.5) may not publish
-wheels for older Python versions.
-
-Setup on Linux:
+Setup (Linux, macOS, Windows):
 
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-This installs the CUDA build of PyTorch together with the `nvidia-*` CUDA 13
-libraries (several GB). On macOS/Windows, or for a lighter CPU-only
-environment, skip the CUDA packages and install the CPU wheel of the same
-`torch` version:
+On Linux, `pip` installs the CUDA build of PyTorch together with the `nvidia-*`
+CUDA libraries (several GB). The code never uses the GPU, so the CPU build of
+the same `torch` version gives the same results with a much smaller download:
 
 ```bash
-grep -v -E '^(nvidia-|cuda-|triton==)' requirements.txt > requirements-cpu.txt
 pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
-pip install -r requirements-cpu.txt
+pip install -r requirements.txt
 ```
 
 All scripts use paths relative to the current directory (`data/processed`,
