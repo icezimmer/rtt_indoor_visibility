@@ -81,7 +81,7 @@ python3 run_experiments_rq1.py --dry-run --skip
 Pass extra arguments to every `positioning.py` call:
 
 ```bash
-python3 run_experiments_rq1.py --extra-arg --epochs --extra-arg 100
+python3 run_experiments_rq1.py --extra-arg=--epochs --extra-arg=100
 ```
 
 `--seed <seed>` and `--visibility-source ground_truth` are appended after the

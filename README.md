@@ -382,7 +382,7 @@ python3 run_experiments_rq2.py --summarize-only
 python3 run_experiments_rq3.py --summarize-only
 
 # Quick smoke run with fewer epochs (forwarded to every child script)
-python3 run_experiments_rq1.py --extra-arg --epochs --extra-arg 5
+python3 run_experiments_rq1.py --extra-arg=--epochs --extra-arg=5
 python3 run_experiments_rq2.py --epochs 5
 ```
 
