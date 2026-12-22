@@ -57,6 +57,7 @@ Starting from three public datasets (UVIndoorLoc, Feng1, Feng2), the code:
 - [Reproducibility](#reproducibility)
 - [Caveats and gotchas](#caveats-and-gotchas)
 - [Further documentation](#further-documentation)
+- [License](#license)
 - [Dataset licenses and attribution](#dataset-licenses-and-attribution)
 - [Citation](#citation)
 
@@ -224,6 +225,7 @@ regressor) is an increase in error.
 ```text
 rtt_indoor_visibility/
 ├── README.md                    ← this file
+├── LICENSE                      ← MIT license of the code (not of the data)
 ├── requirements.txt             ← pinned Python dependencies (Linux, CUDA build of torch)
 ├── generate_data.py             ← raw → processed dataset normalization
 ├── masked_standardization.py    ← mask-aware feature standardization (shared)
@@ -1305,6 +1307,14 @@ oracle does not improve on the baseline.
 | [data/raw/uvindoorloc/README.md](data/raw/uvindoorloc/README.md) | Original UVIndoorLoc documentation |
 | [data/raw/feng1/README.md](data/raw/feng1/README.md) | Original Feng1 documentation |
 | [data/raw/feng2/README.md](data/raw/feng2/README.md) | Original Feng2 documentation |
+
+---
+
+## License
+
+The code and documentation of this repository are released under the
+[MIT License](LICENSE). The datasets in [data/](data/) are not covered by it:
+they remain under their original licenses, listed below.
 
 ---
 
