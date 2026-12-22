@@ -1,8 +1,10 @@
-# Propagation Visibility for Wi-Fi RTT/RSSI Indoor Positioning
+# Exploiting Propagation Visibility to Improve Wi-Fi RTT/RSSI Indoor Fingerprinting
 
-This repository contains the full experimental code for a study on **propagation
-visibility** (Line-of-Sight vs. Non-Line-of-Sight, LoS/NLoS) in **Wi-Fi Fine
-Time Measurement (FTM / RTT)** and **RSSI** fingerprinting localization.
+This repository contains the code and data of the paper *Exploiting
+Propagation Visibility to Improve Wi-Fi RTT/RSSI Indoor Fingerprinting* (see
+[Citation](#citation)), a study on **propagation visibility** (Line-of-Sight
+vs. Non-Line-of-Sight, LoS/NLoS) in **Wi-Fi Fine Time Measurement (FTM / RTT)**
+and **RSSI** fingerprinting localization.
 
 Starting from three public datasets (UVIndoorLoc, Feng1, Feng2), the code:
 
@@ -15,7 +17,8 @@ Starting from three public datasets (UVIndoorLoc, Feng1, Feng2), the code:
 3. trains neural **positioning** models with and without visibility features
    and compares them ([positioning.py](positioning.py));
 4. optionally estimates the **device-to-AP relative orientation**
-   ([orientation_regressor.py](orientation_regressor.py));
+   ([orientation_regressor.py](orientation_regressor.py); auxiliary, not used
+   in the paper);
 5. runs the three research-question experiments over ten fixed seeds, performs
    statistical tests and writes the paper-ready LaTeX tables and figures
    ([run_experiments_rq1.py](run_experiments_rq1.py),
@@ -55,6 +58,7 @@ Starting from three public datasets (UVIndoorLoc, Feng1, Feng2), the code:
 - [Caveats and gotchas](#caveats-and-gotchas)
 - [Further documentation](#further-documentation)
 - [Dataset licenses and attribution](#dataset-licenses-and-attribution)
+- [Citation](#citation)
 
 ---
 
@@ -383,7 +387,9 @@ source folder keeps its original README.
 
 ### UVIndoorLoc
 
-Source: *UVIndoorLoc-RTT&RSSI* ([data/raw/uvindoorloc/README.md](data/raw/uvindoorloc/README.md)).
+Source: *UVIndoorLoc-RTT&RSSI*, Matey-Sanz et al., 2026,
+[doi:10.5281/zenodo.20051265](https://doi.org/10.5281/zenodo.20051265)
+([data/raw/uvindoorloc/README.md](data/raw/uvindoorloc/README.md)).
 A 534 m² multi-scenario dataset with 228 reference locations, 20 Google Nest
 WiFi Pro APs (mounted at 0.52 m) and three Android phones on a tripod at 0.8 m.
 
@@ -425,7 +431,9 @@ kept for completeness but are not read by any script.
 
 ### Feng1
 
-Source: *WiFi-RTT-RSS-dataset* ([data/raw/feng1/README.md](data/raw/feng1/README.md)),
+Source: *WiFi RTT RSS dataset for indoor positioning*, Feng et al.,
+[doi:10.5281/zenodo.11558192](https://doi.org/10.5281/zenodo.11558192)
+([data/raw/feng1/README.md](data/raw/feng1/README.md)),
 recorded with an LG phone (processed device code `lg`). Visibility labels are
 **binary** (the source lists the LoS APs of each reference point).
 
@@ -440,7 +448,10 @@ AP coordinates come from `Floor+office+apartment_AP_coords.txt`. Splits are
 
 ### Feng2
 
-Source: *WiFi dataset for model selection* ([data/raw/feng2/README.md](data/raw/feng2/README.md)),
+Source: *WiFi RSS & RTT dataset with different LOS conditions for indoor
+positioning*, Feng et al.,
+[doi:10.5281/zenodo.11558792](https://doi.org/10.5281/zenodo.11558792)
+([data/raw/feng2/README.md](data/raw/feng2/README.md)),
 recorded with a Google Pixel 3 (processed device code `gp3`). Binary
 visibility labels.
 
@@ -804,8 +815,8 @@ Linear(in, 64) → ReLU → Dropout(0.10) → Linear(64, 64) → ReLU → Linear
 - `--test` also discretizes angles into **Facing** (`[0°, 60°] ∪ [300°, 360°)`),
   **Side** (`(60°, 120°) ∪ (240°, 300°)`) and **Back** (`[120°, 240°]`) and
   writes confusion matrices.
-- Current results are close to chance level (test angular MAE 71–86°); treat
-  it as an initial baseline.
+- Auxiliary experiment: it is not used in the paper and no experiment runner
+  calls it.
 
 Outputs: `models/orientation_regressor/`, `out/orientation_regressor/`
 (`metrics.csv`, `test_metrics_by_file.csv`, `test_metrics.csv`, `predictions/`,
@@ -1285,10 +1296,10 @@ oracle does not improve on the baseline.
 | Document | Topic |
 |---|---|
 | [doc/generate_data.md](doc/generate_data.md) | Dataset normalization, column conventions, Feng2 corridor fix |
-| [doc/visibility_regressor.md](doc/visibility_regressor.md) | Visibility regressor, metrics, single-seed confusion matrices |
+| [doc/visibility_regressor.md](doc/visibility_regressor.md) | Visibility regressor, metrics, confusion matrices |
 | [doc/visibility_classifier.md](doc/visibility_classifier.md) | Visibility classifier |
 | [doc/positioning.md](doc/positioning.md) | Positioning model, variants, CLI |
-| [doc/orientation_regressor.md](doc/orientation_regressor.md) | Orientation target, metrics, single-seed results |
+| [doc/orientation_regressor.md](doc/orientation_regressor.md) | Orientation target and metrics (auxiliary, not used in the paper) |
 | [doc/run_experiments_rq1.md](doc/run_experiments_rq1.md) | RQ1 runner, experiment matrix, figure index |
 | [tex/README.md](tex/README.md) | Generated LaTeX tables |
 | [data/raw/uvindoorloc/README.md](data/raw/uvindoorloc/README.md) | Original UVIndoorLoc documentation |
@@ -1299,17 +1310,40 @@ oracle does not improve on the baseline.
 
 ## Dataset licenses and attribution
 
-The raw datasets are redistributed here unchanged and remain under their
-original terms:
+The raw datasets are redistributed here unchanged. All three are published by
+their authors on Zenodo under the Creative Commons Attribution 4.0
+International license (CC BY 4.0):
 
-- **UVIndoorLoc-RTT&RSSI** — Creative Commons Attribution 4.0 International
-  (CC BY 4.0), see [data/raw/uvindoorloc/README.md](data/raw/uvindoorloc/README.md).
-- **Feng1** (*WiFi-RTT-RSS-dataset*, GitHub `Fx386483710/WiFi-RTT-RSS-dataset`) —
-  see [data/raw/feng1/README.md](data/raw/feng1/README.md); no license file is
-  included in this copy.
-- **Feng2** (*WiFi dataset for model selection*, GitHub `Fx386483710/WiFi-dataset`) —
-  see [data/raw/feng2/README.md](data/raw/feng2/README.md) and the included
-  [data/raw/feng2/LICENSE](data/raw/feng2/LICENSE) (MIT).
+| Dataset | Zenodo record | Reference |
+|---|---|---|
+| UVIndoorLoc-RTT&RSSI | [10.5281/zenodo.20051265](https://doi.org/10.5281/zenodo.20051265) | M. Matey-Sanz et al., "UVIndoorLoc-RTT&RSSI: A New Multi-Scenario Dataset for Wi-Fi Fine Time Measurements Indoor Localization Problems", 2026. |
+| Feng1 | [10.5281/zenodo.11558192](https://doi.org/10.5281/zenodo.11558192) | X. Feng, K. A. Nguyen, Z. Luo, "WiFi round-trip time (RTT) fingerprinting: An analysis of the properties and the performance in non-line-of-sight environments", *Journal of Location Based Services*, 17(4):307–339, 2023. |
+| Feng2 | [10.5281/zenodo.11558792](https://doi.org/10.5281/zenodo.11558792) | X. Feng, K. A. Nguyen, Z. Luo, "A Wi-Fi RSS-RTT indoor positioning model based on dynamic model switching algorithm", *IEEE Journal of Indoor and Seamless Positioning and Navigation*, 2:151–165, 2024. |
 
-If you use these datasets, please cite the original authors as requested in
-their documentation.
+The Feng files in this repository come from the authors' GitHub repositories
+(`Fx386483710/WiFi-RTT-RSS-dataset` and `Fx386483710/WiFi-dataset`); each
+folder keeps the original README, and Feng2 also its
+[LICENSE](data/raw/feng2/LICENSE) file (MIT). If you use these datasets, please
+cite the original authors.
+
+---
+
+## Citation
+
+If you use this code, please cite:
+
+> G. Lombardi, A. Martínez-Martínez, P. Barsocchi, F. Furfari, A. Crivello,
+> M. Matey-Sanz, A. Pérez-Navarro, J. Torres-Sospedra, R. Montoliu,
+> "Exploiting Propagation Visibility to Improve Wi-Fi RTT/RSSI Indoor
+> Fingerprinting", manuscript submitted for publication, 2026.
+
+```bibtex
+@unpublished{lombardi2026visibility,
+  title  = {Exploiting Propagation Visibility to Improve {Wi-Fi} {RTT/RSSI} Indoor Fingerprinting},
+  author = {Lombardi, Giuseppe and Mart{\'\i}nez-Mart{\'\i}nez, Alex and Barsocchi, Paolo and
+            Furfari, Francesco and Crivello, Antonino and Matey-Sanz, Miguel and
+            P{\'e}rez-Navarro, Antoni and Torres-Sospedra, Joaqu{\'\i}n and Montoliu, Ra{\'u}l},
+  note   = {Manuscript submitted for publication},
+  year   = {2026}
+}
+```
